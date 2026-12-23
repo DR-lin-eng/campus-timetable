@@ -1,0 +1,25 @@
+{
+  "captures": [
+    {
+      "file": "portal.gzist.edu.cn.har",
+      "sha256": "ebb454252d3d8f148e997477f7a8d87e35c27d735a9e940f1c710855b00e0446",
+      "bytes": 39925432
+    },
+    {
+      "file": "jw.gzist.edu.cn1.har",
+      "sha256": "b3b689814e7f9c9038dfb6673bf46c54090c34b4c62a3f44d88afec28237a963",
+      "bytes": 475403
+    },
+    {
+      "file": "jw.gzist.edu.cn2.har",
+      "sha256": "f9e235511140c3aef26416db9c4488ee6043798ea8ae0bcde2a17d7df8bec290",
+      "bytes": 91221
+    },
+    {
+      "file": "jw.gzist.edu.cn3.har",
+      "sha256": "76d1b71d5cc3967aece668b75083c0a0cfd20ccdd094d022ac2dbe3c5f7d0874",
+      "bytes": 4058691
+    }
+  ],
+  "note": "Only course strings, terms and bell times were extracted. No accounts, passwords, cookies, user IDs or session tokens are included."
+}

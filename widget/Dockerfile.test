@@ -1,0 +1,23 @@
+# 小组件与网页的一体化 Docker 测试：单元测试 + 构建 + Playwright（内置 Chromium）。
+# 运行：npm run test:docker（等价于 docker build + docker run）。
+FROM node:22-bookworm
+WORKDIR /app
+ENV ELECTRON_SKIP_BINARY_DOWNLOAD=1 \
+    PLAYWRIGHT_USE_BUNDLED=1 \
+    PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+    npm_config_audit=false \
+    npm_config_fund=false
+
+# 先装依赖以利用层缓存：网页依赖、小组件依赖、Playwright 浏览器。
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY widget/package.json widget/package-lock.json ./widget/
+RUN cd widget && npm ci --no-audit --no-fund
+RUN npx playwright install --with-deps chromium
+
+# 再复制源码并构建网页与小组件。
+COPY . .
+RUN npm run build && npm --prefix widget run build
+
+# 全量验证：服务端与逻辑单元测试 → 小组件单元测试 → 浏览器 UI 测试（含小组件页面）。
+CMD ["sh", "-c", "npm test && npm --prefix widget run test && npm run test:ui"]
