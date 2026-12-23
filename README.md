@@ -149,7 +149,7 @@ npm run test:docker
 
 ## GitHub Pages
 
-仓库中的 docs/index.html 是项目介绍页。GitHub Actions 会在 docs/ 变更后发布到 Pages。介绍页只包含静态项目说明，不承载后台接口或服务器数据。
+项目介绍页已发布到 https://dr-lin-eng.github.io/campus-timetable/ 。仓库中的 docs/index.html 是项目介绍页。GitHub Actions 会在 docs/ 变更后发布到 Pages。介绍页只包含静态项目说明，不承载后台接口或服务器数据。
 
 ## 许可证
 
